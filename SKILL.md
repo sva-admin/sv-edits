@@ -1,6 +1,17 @@
 ---
 name: sv-edits
-description: SV Academy's own editing skill. Make and edit real design files by prompting in Claude Code or Codex, free, without opening an editing app: layered PSD with live type, .ai with SVG and PDF for the print shop, mockups (an app screen in a phone, a screen swapped in one call, a logo or post on a product shot), vectors from words (logo lockup, icon set, die-cut sticker with a cut line), a launch kit (an AI-made logo turned into a real vector with named parts, a logo guide, app icons; a design placed in perspective into a photo or a Blender scene as a swappable smart object; a print-ready business card), and clips you already have, trimmed, cut together, made vertical and exported as MP4. The agent installs free command-line tools once, shows every result in the chat and saves it as a new file next to the original. Trigger on "SV Edits", "make a PSD", "the printer wants an .ai", "logo in every format", "Thai text on this photo", "phone mockup", "logo lockup", "icon set", "die-cut sticker", "vectorize my logo", "put my design in a scene", "billboard mockup", "business card for the print shop", "Blender scene", "get Blender ready", "trim my video", "ทำไฟล์ PSD", "ไฟล์โลโก้สำหรับโรงพิมพ์", "ทำม็อกอัป", "ม็อกอัพ", "ม็อคอัพ", "ม็อคอัป", "สติกเกอร์ไดคัท", "สติ๊กเกอร์ไดคัท", "ไดคัต", "ทำโลโก้เป็นเวกเตอร์", "วางงานบนบิลบอร์ด", "นามบัตรส่งโรงพิมพ์", "เตรียม Blender", "ตัดคลิป". Not for new video from words, titles, captions or motion graphics (SV Motion), AI-generated images, or Office files.
+description: >
+  Edit supplied artwork, print files and footage with local tools. Use SV Edits
+  for a layered PSD with live text, Thai typography, print-ready AI, SVG or PDF,
+  logo vectors, icon sets, die-cut stickers, business cards, app screens,
+  phone mockups, perspective swaps, Blender scenes or cutting existing clips
+  into a vertical MP4. Save a new file beside the original and show the result.
+  Trigger phrases include "make a PSD", "vectorize my logo", "phone mockup",
+  "get Blender ready", "trim my video", "ทำไฟล์ PSD", "ไฟล์โลโก้สำหรับโรงพิมพ์",
+  "ทำม็อกอัป", "ม็อกอัพ", "ม็อคอัพ", "ม็อคอัป", "สติกเกอร์ไดคัท", "สติ๊กเกอร์ไดคัท",
+  "ไดคัต", "ทำโลโก้เป็นเวกเตอร์", "วางงานบนบิลบอร์ด", "นามบัตรส่งโรงพิมพ์",
+  "เตรียม Blender" and "ตัดคลิป". Use SV Motion for new videos, titles,
+  captions and motion graphics. Exclude image generation and Office files.
 ---
 
 # SV Edits. Real design files, by prompting.
@@ -329,7 +340,18 @@ Each writes only into the previews folder and warns `layers flattened`, which is
 
 Reference timings, measured on 9 Oct 2026 on the test Mac (M3 Max, 36 GB), warm, through the helper: a 1080x1350 layered PSD with a placed logo and three Thai and English type layers, 0.1 s; a brand board saved as .ai, SVG, PDF and PNG, 0.1 s; six frames and a contact sheet from a 19 s 1080p clip, 2.1 s; a 6 s two-range cut exported to H.264 at -14 LUFS, 4.1 s. Still to measure in the cold tests, on an 8 GB laptop: the install per tool, and a fresh agent's time from the install prompt to the first preview, per way.
 
-## SV defaults
+## Plan the artwork
+
+Use these checks for new designs, redesigns and reviews of authored artwork only, including key art, covers, mockups and layers prepared for motion. Leave supplied art, interface content, footage and transcripts intact. These are design decisions, never keyword bans or a way to identify the author.
+
+Before placing layers, name one distinctive choice in the plan and point to its source. On a cover showing a folded carton, align the live headline with the crease and leave the opening flap visible. Treat preset coordinates and embellishments as examples.
+
+- **Layout.** Use the subject's edges and open space. Avoid boxing every item into a card, three matching icon cards in a row and coloured left borders. Drop repeated eyebrow labels, pills above the title, ornamental section numbers and dots between words.
+- **Type and surface.** Pick a face that fits the brand and script. Skip automatic Instrument Serif and the lone italic word for emphasis. Take colour and texture from the material instead of defaulting to cream, a blurred glow behind the subject, sparkle icons or decorative dithering.
+- **Copy and state.** Write a complete thought. Cut filler uses of `quiet` and `real` and avoid a series of two-word slogans. Never invent statistics, imply false status or make unsupported claims. Avoid arrows on every button and pulsing green status dots.
+- **Motion handoff.** Identify what changes in the interface. Keep fixed elements together. Avoid a fade on every section as it scrolls.
+
+Document an exception only when the brief, language, function, verified facts or accessibility require it. Ordered steps may need numbers. A live indicator always needs evidence.
 
 - **Originals never change.** `keep` before, `check` after, new names only. The helper refuses `--in-place`, and a batch never gets the same folder as input and output (the tool refuses that anyway).
 - **Their brand leads.** The person's own colours, fonts, logo and words, never SV Academy's. Copy colour values literally from the code or from the vector tool's `recolor.colors`. Convert `oklch()` and `hsl()` to hex, show both, and write the hex in `brand.json` as `"hex": "#00c950", "value": "oklch(72.3% 0.219 149.579)"` with a note that it was converted. Never convert oklch by hand. A product has Node, so use this line (tested 9 Oct: `oklch(72.3% 0.219 149.579)` gives `#00c950`; lightness as a fraction, 72.3% is 0.723; a colour outside sRGB is clipped, so say so):
@@ -631,7 +653,7 @@ Rules for all six:
 
 ### M1. An app screen in a phone mockup, built from scratch (tested 9 Oct with the tools called directly; through the helper, untested)
 
-A 1600x1200 layered PSD, 14 layers: the brand background, a soft accent disc, a phone drawn from shapes (side buttons, a body with a drop shadow, the screen glass, the island), the screenshot as a Smart Object named `App screen` clipped to the glass, the logo, and the product name and taglines as live type.
+The tested 1600x1200 PSD has 14 layers. It includes a brand background, a soft accent disc, a phone drawn from shapes (side buttons, a body with a drop shadow, the screen glass, the island), the supplied screen as a Smart Object named `App screen` clipped to the glass, the logo, and the product name and taglines as live type. For new layouts, include the disc or accent bar only for a documented need. The counts below describe the example.
 
 The input is a phone screenshot at its own size (tested with 1170x2532). `keep` it, `look` at it, and ask before using one that shows names, messages, notifications or a half-loaded page.
 
@@ -679,10 +701,10 @@ SVE look "<folder>/app-screen-1-mockup.png"
 
 - **The phone.** The glass is 453x980 at (979, 110), the body 18 px wider on every side, at (961, 92), the island centred 10 px below the top of the glass. These numbers stay the same for every brand; the phone stays dark (`#121316`, rim `#3A3D43`).
 - **The screen.** `scale` = 453 ÷ screenshot width × 100; `center` = [1205.5, 160 + screenshot height × scale ÷ 200]. The top 50 px of the glass stay clear for the island. `clipped` true keeps the screenshot inside the rounded glass. A screenshot taller than the glass is cut at the bottom, like a phone mid-scroll; a shorter one leaves the glass colour below it: say so.
-- **The disc** is the accent mixed into the background: about 24% accent on a dark ground (SV's is `#0E381D`), 16% on a light one. On a light ground, set the drop shadow's `opacity` to 30.
+- **Optional disc.** Mix the accent into the background at about 24% on a dark ground (`#0E381D` in this example) or 16% on a light one. On a light ground, set the drop shadow's `opacity` to 30.
 - **The logo.** `scale` = 96 ÷ logo width × 100 for a square logo (18.75 for 512 px); a wide logo at most 300 px wide and 76 px tall. Never above 100.
 - **The words.** `y` is the baseline. Keep the left column between x 120 and 740 (the disc starts at 815): read each line's right edge from the `type.create` bounds and make a line smaller when it crosses 740. The Thai tagline breaks at a phrase boundary with `\n` and a `leading`.
-- **Checks.** `info` lists 14 layers (9 or 8 for a screen only); `App screen` is a Smart Object with `clipped` true; `Product name`, `Tagline TH` and `Tagline EN` are Type layers with the words. Show the PNG and a close crop of the Thai tagline. Measured: 0.25 s for the PSD, 0.11 s for the PNG.
+- **Checks.** Match `info` to the planned layers. The example has 14 layers (9 or 8 for a screen only). Verify that `App screen` is a Smart Object with `clipped` true and any `Product name`, `Tagline TH` and `Tagline EN` layers hold the words as Type. Show the PNG and a close crop of any Thai tagline. The PSD took 0.25 s and the PNG 0.11 s in the test.
 
 ### M2. Swap the screen in one call (tested 9 Oct with the tools called directly; through the helper, untested)
 
@@ -1372,6 +1394,7 @@ Codex asks before each MCP call in an interactive session; `codex exec` refuses 
 - Logos: the `.pdf` and `.ai` object counts match the source; the outlined `.svg` has no `Type` objects and looks the same; the PDF has no `/Font` (2d).
 - Fonts: every font in a PSD or .ai you touched is listed by `type.fonts`, or the hand-over says which face replaced it.
 - Open every preview in the chat, and zoom on the Thai marks.
+- For authored artwork, open the actual export with `look` and repeat the design checks at delivery size. Check the distinctive choice, wording and status in each crop. Fix the editable layers, export a new version and inspect it again. In a review only, identify the layer and correction. Report any output you could not inspect.
 - Clips: `probe` the export (duration, size, audio), frames either side of every cut. With sound, say the loudness was set to -14 LUFS at export. With no sound in the source, say the export has no audio track and skip loudness. A vertical version: give its size and the `fillFrame` scale, and say so when it was enlarged.
 - Tool warnings that point to an app feature (Find Font, a panel, a menu): report them word for word, then give the prompt-only fix (see "Prompt only").
 - Mockups: `App screen` (and any swapped layer) is a Smart Object, clipped; the screenshot, logo and photo are the person's own.
